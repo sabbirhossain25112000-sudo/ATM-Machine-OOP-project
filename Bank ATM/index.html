@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Bank Login & Registration</title>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="container">
+    <h2 id="formTitle">Life Bank Login</h2>
+
+    <!-- Login Form -->
+    <form id="loginForm">
+        <label>Username</label>
+        <input type="text" id="loginUsername" placeholder="Enter username" required>
+
+        <label>Account Number</label>
+        <input type="text" id="loginAccNo" placeholder="Enter account number" required>
+
+        <label>PIN</label>
+        <input type="password" id="loginPin" placeholder="Enter 4-digit PIN" maxlength="4" required>
+
+        <button type="submit" class="btn login-btn">Login</button>
+        <div class="switch">Don't have an account? <span id="showRegister">Register</span></div>
+    </form>
+
+    <!-- Registration Form -->
+    <form id="regForm" style="display:none;">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Enter username" required>
+
+        <label>Account Number</label>
+        <input type="text" id="accNo" placeholder="Enter account number" required>
+
+        <label>PIN (4 digits)</label>
+        <input type="password" id="pin" placeholder="Enter 4-digit PIN" maxlength="4" required>
+
+        <label>Confirm PIN</label>
+        <input type="password" id="confirmPin" placeholder="Confirm PIN" maxlength="4" required>
+
+        <button type="submit" class="btn register-btn">Register</button>
+        <div class="switch">Already have an account? <span id="showLogin">Login</span></div>
+
+        <div class="spinner" id="loader">
+            <img src="https://i.gifer.com/ZZ5H.gif" alt="loading">
+            <p>Processing...</p>
+        </div>
+    </form>
+</div>
+
+<script>
+    // -------- Form Switching --------
+    const loginForm = document.getElementById("loginForm");
+    const regForm = document.getElementById("regForm");
+    const showRegister = document.getElementById("showRegister");
+    const showLogin = document.getElementById("showLogin");
+    const formTitle = document.getElementById("formTitle");
+    const loader = document.getElementById("loader");
+
+    showRegister.addEventListener("click", () => {
+        loginForm.style.display = "none";
+        regForm.style.display = "block";
+        formTitle.innerText = "Life Bank Registration";
+    });
+
+    showLogin.addEventListener("click", () => {
+        regForm.style.display = "none";
+        loginForm.style.display = "block";
+        formTitle.innerText = "Life Bank Login";
+    });
+
+    // -------- Get users from localStorage --------
+    function getUsers() {
+        return JSON.parse(localStorage.getItem("lifeBankUsers") || "[]");
+    }
+
+    function saveUsers(users) {
+        localStorage.setItem("lifeBankUsers", JSON.stringify(users));
+    }
+
+    // -------- Registration Logic --------
+    regForm.addEventListener("submit", function(e){
+        e.preventDefault();
+        const username = document.getElementById("username").value.trim();
+        const accNo = document.getElementById("accNo").value.trim();
+        const pin = document.getElementById("pin").value.trim();
+        const confirmPin = document.getElementById("confirmPin").value.trim();
+
+        if(username=="" || accNo=="" || pin=="" || confirmPin==""){
+            Swal.fire("Error","All fields are required!","error");
+            return;
+        }
+        if(!/^[0-9]{4}$/.test(pin)){
+            Swal.fire("Invalid PIN","PIN must be 4 digits!","error");
+            return;
+        }
+        if(pin !== confirmPin){
+            Swal.fire("Mismatch","PIN and Confirm PIN must match!","warning");
+            return;
+        }
+
+        const users = getUsers();
+        // Check if username + accNo already exists
+        const exists = users.some(u => u.username === username || u.accNo === accNo);
+        if(exists){
+            Swal.fire("Error","Username or Account Number already exists!","error");
+            return;
+        }
+
+        loader.style.display = "block";
+        setTimeout(()=>{
+            loader.style.display = "none";
+            users.push({username, accNo, pin});
+            saveUsers(users);
+
+            Swal.fire({
+                icon: 'success',
+                title: `Welcome, ${username}!`,
+                text: 'Registration Successful!'
+            });
+
+            regForm.reset();
+            showLogin.click();
+        },1200);
+    });
+
+    // -------- Login Logic --------
+loginForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    const loginUsername = document.getElementById("loginUsername").value.trim();
+    const loginAccNo = document.getElementById("loginAccNo").value.trim();
+    const loginPin = document.getElementById("loginPin").value.trim();
+
+    const users = getUsers();
+
+    const user = users.find(u => 
+        u.username === loginUsername && 
+        u.accNo === loginAccNo && 
+        u.pin === loginPin
+    );
+
+    if(user){
+        Swal.fire({
+            icon: 'success',
+            title: `Welcome back, ${user.username}!`,
+            text: 'Login Successful!'
+        });
+
+        // 🔥 Save login session
+        sessionStorage.setItem("lifeBankCurrentUser", JSON.stringify(user));
+
+        // 🔥 redirect to home page
+        setTimeout(() => {
+            window.location.href = "last.html";
+        }, 1000);
+
+    } else {
+        Swal.fire("Error","Invalid credentials or not registered!","error");
+    }
+});
+
+</script>
+
+</body>
+</html>

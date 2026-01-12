@@ -1,0 +1,150 @@
+/* ---------- Global Styles ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #4e54c8, #8f94fb);
+}
+
+/* ---------- Glassmorphic Form Container ---------- */
+.glass-box {
+    width:500px;
+    padding: 35px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    animation: fadeInDown 0.8s ease;
+    color: black;
+}
+
+/* ---------- Title ---------- */
+h2 {
+    color: black;
+    margin-bottom: 20px;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* ---------- Input ---------- */
+label {
+    display: block;
+    text-align: left;
+    margin: 15px 0 5px;
+    font-size: 16px;
+    color: black;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.4);
+    background: rgba(255, 255, 255, 0.25);
+    color: black;
+}
+
+/* ---------- Buttons ---------- */
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    background: linear-gradient(145deg, #6a11cb, #2575fc);
+    color: black;
+}
+
+/* ---------- PIN Modal ---------- */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, 0.4);
+    justify-content: center;
+    align-items: center;
+}
+
+.pin-box {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    padding: 30px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Keypad ---------- */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.key {
+    padding: 12px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #6a11cb, #2575fc);
+    color: black;
+    border: none;
+}
+
+/* ---------- Loading Spinner ---------- */
+.loading {
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(6px);
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.spinner {
+    border: 7px solid rgba(255,255,255,0.3);
+    border-top: 7px solid white;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 14px;
+}
+
+.hidden {
+    display: none;
+}
+
+.loading p {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

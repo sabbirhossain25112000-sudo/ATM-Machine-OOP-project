@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Transfer</title>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet" href="loan.css">
+</head>
+<body>
+
+    <div class="glass-box">
+        <h2>Loan Transfer</h2>
+
+        <!-- 🔥 Account Number -->
+        <label>Account Number:</label>
+        <input type="text" id="accNum" placeholder="Enter account number">
+
+        <!-- 🔥 Account Type -->
+        <label>Account Type:</label>
+        <select id="accType">
+            <option value="Saving Account">Saving Account</option>
+            <option value="Current Account">Current Account</option>
+            <option value="Student Account">Student Account</option>
+        </select>
+
+        <label>Loan Amount:</label>
+        <input type="number" id="amount" placeholder="Enter amount">
+
+        <label>Loan Term (months):</label>
+        <input type="number" id="term" placeholder="Enter months">
+
+        <label>Interest (%):</label>
+        <input type="number" id="rate" placeholder="Enter interest">
+
+        <button id="transferBtn">Apply Loan</button>
+    </div>
+
+
+    <!-- PIN MODAL -->
+    <div id="pinModal" class="modal">
+        <div class="pin-box">
+            <h3>Enter PIN</h3>
+            <input id="pin" type="password" maxlength="4" readonly>
+
+            <div class="keypad">
+                <button class="key">1</button>
+                <button class="key">2</button>
+                <button class="key">3</button>
+                <button class="key">4</button>
+                <button class="key">5</button>
+                <button class="key">6</button>
+                <button class="key">7</button>
+                <button class="key">8</button>
+                <button class="key">9</button>
+                <button class="key">0</button>
+                <button class="key" id="clear">Clear</button>
+                <button class="key" id="ok">OK</button>
+            </div>
+
+            <button id="cancelPin">Cancel</button>
+        </div>
+    </div>
+
+
+    <!-- LOADING SPINNER -->
+    <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+
+<script>
+// ------------------- PIN Modal -------------------
+const transferBtn = document.getElementById("transferBtn");
+const pinModal = document.getElementById("pinModal");
+const loading = document.getElementById("loading");
+const pinInput = document.getElementById("pin");
+
+// Open keypad
+transferBtn.addEventListener("click", () => {
+    pinModal.style.display = "flex";
+});
+
+// Keypad buttons
+document.querySelectorAll(".key").forEach(key => {
+    key.addEventListener("click", () => {
+        if (key.id === "clear") {
+            pinInput.value = "";
+        } else if (key.id === "ok") {
+            verifyPin();
+        } else {
+            if (pinInput.value.length < 4) {
+                pinInput.value += key.textContent;
+            }
+        }
+    });
+});
+
+document.getElementById("cancelPin").addEventListener("click", () => {
+    pinModal.style.display = "none";
+    pinInput.value = "";
+});
+
+// ------------------- PIN Verification -------------------
+function verifyPin() {
+    const correctPIN = "1234";
+
+    if (pinInput.value === correctPIN) {
+        pinModal.style.display = "none";
+        pinInput.value = "";
+
+        // Show loader
+        loading.classList.remove("hidden");
+
+        setTimeout(() => {
+            loading.classList.add("hidden");
+            calculateLoan();
+        }, 800);
+    } else {
+        Swal.fire("❌ Wrong PIN!", "Try again", "error");
+        pinInput.value = "";
+    }
+}
+
+// ------------------- Loan & Success popup -------------------
+function calculateLoan() {
+
+    // NEWLY ADDED VALUES
+    const accNum = document.getElementById("accNum").value;
+    const accType = document.getElementById("accType").value;
+
+    const amount = parseFloat(document.getElementById("amount").value);
+    const term = parseFloat(document.getElementById("term").value);
+    const rate = parseFloat(document.getElementById("rate").value);
+
+    const r = (rate / 100) / 12;
+    const emi = (amount * r * Math.pow(1+r, term)) / (Math.pow(1+r, term) - 1);
+
+    // Transaction ID
+    const txnId = "TXN" + Math.floor(100000000000 + Math.random() * 900000000000);
+
+    Swal.fire({
+        icon: "success",
+        title: "Loan Successful!",
+        html: `
+            <p><b>Account No:</b> ${accNum}</p>
+            <p><b>Account Type:</b> ${accType}</p>
+            <p>৳ ${amount} sent successfully</p>
+            <p><b>Transaction ID:</b> ${txnId}</p>
+            <br>
+            <p><b>Monthly EMI:</b> ${emi.toFixed(2)}</p>
+        `,
+        confirmButtonText: "OK"
+    });
+}
+</script>
+
+</body>
+</html>

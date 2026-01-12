@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment</title>
+    <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+
+    <!-- Notification ABOVE the container -->
+    <div id="notification"></div>
+
+    <div class="form-container">
+        <h2>Payment</h2>
+
+        <form id="cashinForm">
+
+            <label for="merchant">Merchant Number:</label>
+            <input type="number" id="merchant" name="merchant" placeholder="Enter merchant number" required>
+
+            <label for="amount">Enter Amount:</label>
+            <input type="number" id="amount" name="amount" placeholder="Enter amount" required>
+
+            <div class="buttons">
+                <button type="submit">Done</button>
+                <button type="reset">Reset</button>
+            </div>
+        </form>
+
+        <audio id="cashSound" src="https://www.soundjay.com/misc/sounds/cash-register-01.mp3"></audio>
+    </div>
+
+    <script>
+        const form = document.getElementById('cashinForm');
+        const cashSound = document.getElementById('cashSound');
+        const notification = document.getElementById('notification');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const merchant = document.getElementById('merchant').value;
+            const amount = document.getElementById('amount').value;
+
+            if (merchant.length < 5) {
+                alert("Enter a valid merchant number!");
+                return;
+            }
+
+            if (amount > 0) {
+                cashSound.play();
+
+                notification.innerHTML = `✔ Payment Successful<br>৳${amount} to Merchant ${merchant}`;
+                notification.classList.add('show');
+
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+
+                form.reset();
+            } else {
+                alert('Please enter a valid amount.');
+            }
+        });
+    </script>
+
+</body>
+</html>

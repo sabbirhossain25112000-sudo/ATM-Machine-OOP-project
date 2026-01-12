@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="text.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Registration Your Account</h1>
+
+        <form id="registerForm">
+
+            <div class="name">
+                <label for="Fullname">Full Name:</label>
+                <input type="text" id="Fullname" name="Fullname" required>
+            </div>
+
+            <div class="NID">
+                <label for="NIDNumber">NID Number:</label>
+                <input type="text" id="NIDNumber" name="NIDNumber" required>
+            </div>
+
+            <div class="email">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="Password">
+                <label for="Password">Password:</label>
+                <input type="password" id="Password" name="Password" required>
+            </div>
+
+            <div class="dob">
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+
+            <div class="gender">
+                <label>Gender:</label>
+                <input type="radio" name="gender" value="male" required> Male
+                <input type="radio" name="gender" value="female"> Female
+            </div>
+
+            <div class="account-type">
+                <label for="account-type">Account:</label>
+                <select id="account-type" name="account-type" required>
+                    <option value="savings">Savings</option>
+                    <option value="current">Current</option>
+                    <option value="fixed-deposit">Fixed Deposit</option>
+                </select>
+            </div>
+
+            <div class="submit">
+                <input type="submit" value="Register">
+                <input type="reset" value="Clear">
+            </div>
+
+        </form>
+    </div>
+    <script>
+document.getElementById("registerForm").addEventListener("submit", function(event) {
+    event.preventDefault(); // Prevent page refresh
+
+    alert("🎉 Congratulations!\nYou are now a member of our bank!");
+
+    // Optionally clear the form (remove if you don’t want)
+    this.reset();
+});
+</script>
+
+
+</body>
+</html>

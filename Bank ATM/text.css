@@ -1,0 +1,103 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: Arial;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #2b5876, #4e4376);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+}
+
+.container {
+    width: 430px;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(6px);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 25px;
+    font-size: 26px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* All field rows */
+.name, .NID, .email, .Password, .dob, .gender, .account-type {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 18px;
+    font-size: 15px;
+    color: white;
+}
+
+label {
+    width: 140px;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select {
+    width: 220px;
+    padding: 7px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+}
+
+/* Buttons */
+.submit {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.submit input {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit input[type="submit"] {
+    background: #00e676;
+    color: black;
+}
+
+.submit input[type="submit"]:hover {
+    background: #00c853;
+    transform: scale(1.05);
+}
+
+.submit input[type="reset"] {
+    background: #ff5252;
+    color: white;
+}
+
+.submit input[type="reset"]:hover {
+    background: #e53935;
+    transform: scale(1.05);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

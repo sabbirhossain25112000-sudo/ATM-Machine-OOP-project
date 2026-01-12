@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Transfer</title>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="banktransfer.css">
+</head>
+<body>
+
+<div class="glass-box">
+    <h2>Bank Transfer</h2>
+
+    <form id="transferForm">
+        <label>Account Type</label>
+        <select id="accountType" required>
+            <option value="">-- Select --</option>
+            <option value="Saving Account">Saving Account</option>
+            <option value="DPS Account">DPS Account</option>
+            <option value="Current Account">Current Account</option>
+        </select>
+
+        <label >Account Number</label>
+        <input type="text" id="accountNumber" placeholder="Enter account number" required>
+
+        <label>Amount</label>
+        <input type="number" id="amount" placeholder="Enter amount"  required>
+
+        <button type="button" id="transferBtn">Transfer</button>
+    </form>
+</div>
+
+<!-- PIN POPUP -->
+<div id="pinModal" class="modal">
+    <div class="pin-box">
+        <h3>Enter PIN</h3>
+        <input type="password" id="pinEntry" maxlength="4" readonly>
+        <div class="keypad">
+            <button class="key">1</button>
+            <button class="key">2</button>
+            <button class="key">3</button>
+            <button class="key">4</button>
+            <button class="key">5</button>
+            <button class="key">6</button>
+            <button class="key">7</button>
+            <button class="key">8</button>
+            <button class="key">9</button>
+            <button class="key">0</button>
+            <button id="keyClear" >Clear</button>
+            <button id="keyOk" >OK</button>
+        </div>
+    </div>
+</div>
+
+<!-- LOADING SPINNER -->
+<div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+    <p>Processing...</p>
+</div>
+
+<script>
+const accountNumber = document.getElementById("accountNumber");
+const amount = document.getElementById("amount");
+const accountType = document.getElementById("accountType");
+const pinEntry = document.getElementById("pinEntry");
+
+let pin = "";
+
+// Transfer button click
+document.getElementById("transferBtn").addEventListener("click", () => {
+    const acc = accountNumber.value.trim();
+    const amt = amount.value.trim();
+
+    if (acc === "" || amt === "") {
+        Swal.fire({
+            icon: "error",
+            title: "Incomplete",
+            text: "Please enter account number and amount",
+            confirmButtonColor: "#2563eb"
+        });
+        return;
+    }
+
+    // Double confirmation
+    // SweetAlert2 confirmation
+Swal.fire({
+    title: 'Confirm Transfer',
+    text: `Are you sure you want to transfer ৳ ${amount.value} to this account?`,
+    icon: 'question',
+    showCancelButton: true,
+    confirmButtonText: 'Yes, Transfer',
+    cancelButtonText: 'Cancel',
+    confirmButtonColor: '#6a11cb',
+    cancelButtonColor: '#2575fc',
+    background: 'rgba(255, 255, 255, 0.15)',
+    backdrop: `
+        rgba(0,0,0,0.4)
+        url("https://i.gifer.com/ZZ5H.gif") 
+        center top
+        no-repeat
+    `,
+    showClass: {
+        popup: 'animate__animated animate__fadeInDown'
+    },
+    hideClass: {
+        popup: 'animate__animated animate__fadeOutUp'
+    }
+}).then((result) => {
+    if (result.isConfirmed) {
+        // Show PIN popup
+        document.getElementById("pinModal").style.display = "flex";
+    }
+});
+
+
+    // Show PIN popup
+    document.getElementById("pinModal").style.display = "flex";
+});
+
+// PIN keypad buttons
+document.querySelectorAll(".key").forEach(btn => {
+    btn.onclick = () => {
+        if (pin.length < 4) {
+            pin += btn.innerText;
+            pinEntry.value = pin;
+        }
+    };
+});
+
+// Clear PIN
+document.getElementById("keyClear").onclick = () => {
+    pin = "";
+    pinEntry.value = "";
+};
+
+// Submit PIN
+document.getElementById("keyOk").onclick = () => {
+    if (pin.length !== 4) {
+        Swal.fire({
+            icon: "error",
+            title: "Invalid PIN",
+            text: "PIN must be 4 digits",
+            confirmButtonColor: "#2563eb"
+        });
+        return;
+    }
+
+    document.getElementById("pinModal").style.display = "none";
+    document.getElementById("loading").classList.remove("hidden");
+
+    // Spinner 0.5s
+    setTimeout(() => {
+        document.getElementById("loading").classList.add("hidden");
+
+        // Success popup
+        Swal.fire({
+            icon: "success",
+            title: "Transfer Successful!",
+            html: `
+                <p style="font-size:14px;color:#333;text-align:left;">
+                    <b>৳ ${amount.value}</b> sent successfully<br>
+                    <b>Account Type:</b> ${accountType.value}<br>
+                    <b>Transaction ID:</b> TXN${Date.now()}
+                </p>
+            `,
+            confirmButtonColor: "#2563eb"
+        }).then(() => {
+            // Reset form
+            accountNumber.value = "";
+            amount.value = "";
+            accountType.value = "";
+            pin = "";
+            pinEntry.value = "";
+        });
+
+    }, 500); // 0.5 second spinner
+};
+</script>
+
+</body>
+</html>

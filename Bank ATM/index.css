@@ -1,0 +1,156 @@
+/* ---------- Global Styles ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0077be, #00c5a8);
+}
+
+/* ---------- Container ---------- */
+.container {
+    width: 400px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 35px 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: 0.3s;
+}
+
+/* ---------- Headings ---------- */
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #ffffff;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+}
+
+/* ---------- Labels ---------- */
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #ffffffcc;
+}
+
+/* ---------- Inputs ---------- */
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-size: 14px;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+input:focus {
+    border-color: #ffffffaa;
+    background: rgba(255,255,255,0.2);
+    outline: none;
+    box-shadow: 0 0 8px rgba(255,255,255,0.4);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: 0.4s;
+    backdrop-filter: blur(5px);
+}
+
+/* Login Button */
+.login-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.login-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+    color: #0077be;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+}
+
+/* Register Button */
+.register-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #ffffff;
+}
+
+.register-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    color: #0077be;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+}
+
+/* ---------- Switch Text ---------- */
+.switch {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 12px;
+    color: #ffffffcc;
+}
+
+.switch span {
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.switch span:hover {
+    color: #00f0ff;
+    text-decoration: underline;
+}
+
+/* ---------- Loading Spinner ---------- */
+.spinner {
+    display: none;
+    text-align: center;
+    margin-top: 15px;
+    color: #fff;
+}
+
+.spinner img {
+    width: 45px;
+    margin-bottom: 5px;
+}
+
+.spinner p {
+    font-size: 14px;
+    color: #ffffffcc;
+    font-weight: 600;
+}
+
+/* ---------- Responsive ---------- */
+@media(max-width:450px){
+    .container{
+        width: 90%;
+        padding: 30px 20px;
+    }
+}

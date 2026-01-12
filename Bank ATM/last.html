@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank UI</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="last.css">
+
+</head>
+
+<body>
+
+<header>
+
+   <div class="navbar">
+
+    <!-- Logo -->
+    <div class="nav-bar border">
+        <div class="logo">
+            <img src="./src/c.png" alt="Logo" id="b">
+        </div>
+    </div> 
+
+    <!-- User Info Display -->
+    <div class="nav-add border">
+        <p id="navUser"></p>
+        <div style="display:flex;align-items:center;gap:5px;">
+            <i class="fa-solid fa-dollar-sign"></i>
+            <p id="navAcc"></p>
+        </div>
+    </div>
+
+    
+    <button id="logoutBtn" class="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+
+    <div class="nav-singing border">
+        <p><span></span></p>
+        <p class="nav-second"></p>
+    </div>
+
+    <div class="nav-Return border">
+        <p><span></span></p>
+        <p class="nav-second"></p>
+    </div>
+
+    <div class="nav-card border">
+        <i class="fa-solid fa-credit-card"></i> Card
+    </div>
+
+</div>
+
+
+    <div class="panel">
+        <div class="panel-all">
+            <i class="fa-solid fa-list"></i> All
+        </div>
+        <div class="panel-ops">
+            <p>Today's Update</p>
+            <p>Customer Service</p>
+            <p>Registry</p>
+            <p>Gift</p>
+            <p>Cash</p>
+        </div>
+        <!-- <div class="panel-deals"></div> -->
+    </div>
+
+</header>
+
+
+
+
+<div class="hero">
+
+<a href="text.html"><img class="hero-img" src="bank2.webp" alt="Bank Image"></a>
+</div>
+<div class="hero-msg">
+    
+    Don't worry! This is your Bank. If you face any problem → <a href="text.html">Click here</a>
+</div>
+
+<!-- SHOP SECTION -->
+<div class="shop-section">
+    <div class="box">
+        <h2>Cash-Out</h2>
+        <div class="box-img">
+            <a href="cashout.html"><img class="hero-img" src="./src/cashout2.webp" alt="Cash Out Image"></a>
+        </div>
+        <button>Click here..</button>
+    </div>
+
+    <div class="box">
+        <h2>Cash-In</h2>
+        <div class="box-img1"><a href="cashin.html"><img class="hero-img" src="./src/cashin.avif" alt="Cash In Image"></a></div>
+        <button>Click here..</button>
+    </div>
+
+    <div class="box">
+        <h2>Payment</h2>
+        <div class="box-img2">
+            <a href="payment.html"><img class="hero-img" src="./src/payment.png" alt="Payment Image"></a>
+        </div>
+        <button>Click here..</button>
+    </div>
+
+    <div class="box">
+        <h2>Mobile Recharge</h2>
+        <div class="box-img3">
+            <a href="mobilerecharge.html"><img class="hero-img" src="./src/mobilebanking.avif" alt="Mobile Recharge Image"></a>
+        </div>
+        <button>Click here..</button>
+    </div>
+</div>
+
+
+
+
+<!-- FUND SECTION -->
+<div class="fund-section">
+    <div class="fund">
+        <h2>Bank Transfer</h2>
+        <div class="fund-img1">
+            <a href="banktransfer.html"><img class="hero-img" src="./src/fund.jpg" alt="Bank Transfer Image"></a>
+
+        </div>
+        <button>Click here..</button>
+    </div>
+    <div class="fund">
+        <h2>Check Balance</h2>
+        <div class="fund-img2">
+            <a href="checkbalance.html"><img class="hero-img" src="./src/checkbalance.png" alt="Check Balance Image"></a>
+        </div>
+        <button>Click here..</button>
+    </div>
+    <div class="fund">
+        <h2>Loan</h2>
+        <div class="fund-img3">
+            <a href="loan.html"><img class="hero-img" src="loan.avif" alt="Loan Image"></a>
+        </div>
+        <button>Click here..</button>
+    </div>
+    <div class="fund">
+        <h2>Donation</h2>
+        <div class="fund-img4">
+            <a href="Donation.html"><img class="hero-img" src="./src/donation.jpg" alt="Donation Image"></a>
+        </div>
+        <button>Click here..</button>
+    </div>
+</div>
+
+<div class="footer">Best Banking Service In Bangladesh</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+const currentUser = JSON.parse(sessionStorage.getItem("lifeBankCurrentUser"));
+
+if(!currentUser){
+    Swal.fire({
+        icon: "warning",
+        title: "Authentication Required",
+        text: "Please login to continue.",
+    }).then(()=>{
+        window.location.href = "index.html";
+    });
+} else {
+    // Fill navbar
+    document.getElementById("navUser").textContent = "👤 " + currentUser.username;
+    document.getElementById("navAcc").textContent = "AC: " + currentUser.accNo;
+}
+</script>
+
+<script>
+document.getElementById("logoutBtn").addEventListener("click", () => {
+    sessionStorage.removeItem("lifeBankCurrentUser");
+    window.location.href = "index.html";
+});
+</script>
+
+
+
+
+
+</body>
+</html>

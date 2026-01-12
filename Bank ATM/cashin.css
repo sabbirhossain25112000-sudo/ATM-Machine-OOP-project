@@ -1,0 +1,122 @@
+/* General styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+}
+
+.form-container {
+    background: white;
+    padding: 40px 50px;
+    border-radius: 15px;
+    box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    width: 500px;
+    height: 500px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+h2 {
+    margin-bottom: 30px;
+    color: #333;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    font-size: 18px;
+    color: #555;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+input[type="number"]:focus {
+    border-color: #74ebd5;
+    box-shadow: 0 0 10px rgba(116,235,213,0.5);
+    outline: none;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #74ebd5;
+    color: #fff;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #4fc3c9;
+    transform: scale(1.05);
+}
+
+button[type="reset"] {
+    background-color: #f06292;
+}
+
+button[type="reset"]:hover {
+    background-color: #ec407a;
+}
+
+/* Notification styling with slide-in and bounce */
+#notification {
+    position: absolute;
+    top: -50px; /* start off-screen */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #4caf50;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.5s ease;
+    z-index: 100;
+}
+
+#notification.show {
+    opacity: 1;
+    top: 40px;
+    animation: bounce 0.5s;
+}
+
+/* Bounce animation */
+@keyframes bounce {
+    0%   { transform: translateX(-50%) translateY(-20px); }
+    50%  { transform: translateX(-50%) translateY(10px); }
+    100% { transform: translateX(-50%) translateY(0); }
+}
+
+/* Fade in animation for form */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

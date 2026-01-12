@@ -1,0 +1,121 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+/* Background Gradient */
+body{
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Container Card */
+.container{
+    width:600px;
+    height: 400px;
+
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    animation:fadeIn 1s ease-in-out;
+    transition:0.4s;
+}
+
+.container:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.4);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    color:#1e3c72;
+    animation:slideDown 1s ease;
+}
+
+.amount, .method{
+    display:flex;
+    flex-direction:column;
+    margin-top:15px;
+}
+
+label{
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+input, select{
+    padding:10px;
+    border-radius:8px;
+    border:2px solid #ddd;
+    transition:0.3s;
+    outline:none;
+}
+
+input:focus, select:focus{
+    border-color:#2a5298;
+    box-shadow:0 0 8px rgba(42,82,152,0.4);
+}
+
+/* Buttons Row */
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:25px;
+}
+
+/* Submit Button */
+.submit-btn{
+    background:#1e3c72;
+    color:white;
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    background:#2a5298;
+    transform:scale(1.05);
+    box-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+/* Reset Button */
+.reset-btn{
+    background:#b30000;
+    color:white;
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.reset-btn:hover{
+    background:#ff1a1a;
+    transform:scale(1.05);
+    box-shadow:0 0 15px rgba(255,0,0,0.4);
+}
+
+/* Animations */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes slideDown{
+    from{transform:translateY(-20px); opacity:0;}
+    to{transform:translateY(0); opacity:1;}
+}

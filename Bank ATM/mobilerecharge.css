@@ -1,0 +1,115 @@
+/* ---------- Global Styles ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #4e54c8, #8f94fb);
+}
+
+/* ---------- Form Container ---------- */
+.form-container {
+    width: 600px;
+    padding: 35px;
+    text-align: center;
+
+    /* Glassmorphism */
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    animation: fadeInDown 0.8s ease;
+}
+
+/* Title */
+h2 {
+    color: black;
+    margin-bottom: 20px;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* ---------- Labels ---------- */
+label {
+    display: block;
+    text-align: left;
+    margin: 15px 0 5px;
+    font-size: 18px;
+    font-weight: bold;
+    color: black;
+}
+
+/* ---------- Input Fields ---------- */
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.4);
+    outline: none;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+input::placeholder {
+    color: #e0e0e0;
+}
+
+input:focus {
+    transform: scale(1.05);
+    border-color: #fff;
+    box-shadow: 0 0 12px #ffffff;
+}
+
+/* ---------- Buttons Section ---------- */
+.buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    background: linear-gradient(145deg, #6a11cb, #2575fc);
+    color: black;
+    transition: 0.25s ease-in-out;
+}
+
+button:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.7);
+}
+
+/* Reset Button */
+button[type="reset"] {
+    background: linear-gradient(145deg, #ff4e50, #f9d423);
+}
+
+/* Animation */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

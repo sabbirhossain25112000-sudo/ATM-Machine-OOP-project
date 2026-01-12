@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM | Check Balance</title>
+    <link rel="stylesheet" href="checkbalance.css">
+</head>
+<body>
+
+    <div class="atm-box">
+        <h2>ATM - Check Balance</h2>
+
+        <!-- Step 1: Account Number -->
+        <div id="step1">
+            <label>Enter Account Number</label>
+            <input type="text" id="accNum" placeholder="Ex: 12345678">
+            <button onclick="nextToPIN()">Next</button>
+        </div>
+
+        <!-- Step 2: PIN -->
+        <div id="step2" class="hidden">
+            <label>Enter PIN</label>
+            <input type="password" id="pin" placeholder="****" maxlength="4">
+            <button onclick="startProcessing()">Check Balance</button>
+        </div>
+
+        <!-- Step 3: Processing -->
+        <div id="processing" class="hidden">
+            <div class="processing-text">
+                Processing <div class="dots"><span>.</span><span>.</span><span>.</span></div>
+            </div>
+        </div>
+
+        <!-- Step 4: Final Balance -->
+        <div id="step3" class="hidden">
+            <h3>Your Current Balance</h3>
+            <div class="balance-box" id="balanceResult"></div>
+        </div>
+    </div>
+
+<script>
+// ----------------------
+// ATM JavaScript System
+// ----------------------
+
+function nextToPIN(){
+    let acc = document.getElementById("accNum").value;
+    if(acc.length >= 4){   // Accept any input
+        document.getElementById("step1").classList.add("hidden");
+        document.getElementById("step2").classList.remove("hidden");
+    }
+}
+
+function startProcessing(){
+    let pin = document.getElementById("pin").value;
+
+    if(pin.length >= 3){   // Accept any PIN
+        document.getElementById("step2").classList.add("hidden");
+        document.getElementById("processing").classList.remove("hidden");
+
+        // Wait 2 seconds then show balance
+        setTimeout(showBalance, 2000);
+    }
+}
+
+function showBalance(){
+    document.getElementById("processing").classList.add("hidden");
+
+    // Generate random balance 500–50,000
+    let randomBalance = Math.floor(Math.random() * (50000 - 500 + 1)) + 500;
+
+    document.getElementById("balanceResult").innerHTML = randomBalance + " TK";
+
+    document.getElementById("step3").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
